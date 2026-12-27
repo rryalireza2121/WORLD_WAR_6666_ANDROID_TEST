@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
 private fun WorldWarHome() {
     val context = LocalContext.current
     val logo = remember(context) {
-        val encoded = context.resources.openRawResource(R.raw.world_war_logo).bufferedReader().use { it.readText() }
+        val encoded = context.getResources().openRawResource(R.raw.world_war_logo).bufferedReader().use { it.readText() }
         val imageBytes = Base64.decode(encoded, Base64.DEFAULT)
         BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size).asImageBitmap()
     }
