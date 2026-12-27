@@ -1,12 +1,18 @@
 package com.worldwar.game
 
 import android.os.Bundle
+import android.graphics.BitmapFactory
+import android.util.Base64
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +44,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun WorldWarHome() {
+    val logo = remember {
+        val encoded = resources.openRawResource(R.raw.world_war_logo).bufferedReader().use { it.readText() }
+        BitmapFactory.decodeByteArray(Base64.decode(encoded, Base64.DEFAULT), 0, Base64.decode(encoded, Base64.DEFAULT).size).asImageBitmap()
+    }
     var status by remember { mutableStateOf("برای بررسی اتصال به سرور آماده است.") }
     var loading by remember { mutableStateOf(false) }
     val executor = remember { Executors.newSingleThreadExecutor() }
@@ -47,6 +57,7 @@ private fun WorldWarHome() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Image(bitmap = logo, contentDescription = "WORLD WAR logo", modifier = Modifier.size(220.dp), contentScale = ContentScale.Fit)
         Text("WORLD WAR", style = MaterialTheme.typography.headlineLarge)
         Text("نسخه آزمایشی 6.6.6.6", modifier = Modifier.padding(top = 8.dp))
         Text(status, modifier = Modifier.padding(vertical = 24.dp))
