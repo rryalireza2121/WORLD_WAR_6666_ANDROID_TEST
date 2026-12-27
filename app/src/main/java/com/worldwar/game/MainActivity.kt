@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -44,9 +45,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun WorldWarHome() {
-    val logo = remember {
-        val encoded = resources.openRawResource(R.raw.world_war_logo).bufferedReader().use { it.readText() }
-        BitmapFactory.decodeByteArray(Base64.decode(encoded, Base64.DEFAULT), 0, Base64.decode(encoded, Base64.DEFAULT).size).asImageBitmap()
+    val context = LocalContext.current
+    val logo = remember(context) {
+        val encoded = context.resources.openRawResource(R.raw.world_war_logo).bufferedReader().use { it.readText() }
+        val imageBytes = Base64.decode(encoded, Base64.DEFAULT)
+        BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size).asImageBitmap()
     }
     var status by remember { mutableStateOf("برای بررسی اتصال به سرور آماده است.") }
     var loading by remember { mutableStateOf(false) }
